@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Alışveriş Sepeti Uygulaması</title>
+</head>
+<body>
+
+    <h2>Alışveriş Detayları</h2>
+    <hr>
+
+    <script>
+        let urunSayisiInput = prompt("Kaç farklı ürün gireceksiniz?");
+        let urunSayisi = Number(urunSayisiInput);
+        
+        let sepetToplami = 0;
+
+        for (let i = 1; i <= urunSayisi; i++) {
+            
+            let urunAdi = prompt(i + ". Ürünün adını giriniz:");
+            let urunFiyati = Number(prompt(urunAdi + " ürününün fiyatını giriniz:"));
+            let urunAdedi = Number(prompt(urunAdi + " ürününden kaç adet alacaksınız?"));
+
+            if (isNaN(urunFiyati) || urunFiyati < 0 || isNaN(urunAdedi) || urunAdedi < 1) {
+                alert("Hatalı giriş yaptınız! Bu ürün işleme alınmadı. Lütfen geçerli fiyat ve adet giriniz.");
+                i--; 
+                continue; 
+            }
+
+            let urunToplam = urunFiyati * urunAdedi;
+            sepetToplami += urunToplam; // 7. Sepet toplamına ekle
+
+            document.write("<p>Fiyatı " + urunFiyati + " TL olan <b>" + urunAdi + "</b>'dan " + urunAdedi + " adet alındı.<br>");
+            document.write("Ürün toplam bedeli: " + urunToplam + " TL</p>");
+            document.write("-------------------------------------------");
+        }
+
+        let indirimOrani = 0;
+        let indirimliTutar = sepetToplami;
+
+        if (sepetToplami >= 1000) {
+            indirimOrani = 10;
+        } else if (sepetToplami >= 500) {
+            indirimOrani = 5;
+        } else {
+            indirimOrani = 0;
+        }
+
+        if (indirimOrani > 0) {
+            indirimliTutar = sepetToplami - (sepetToplami * indirimOrani / 100);
+        }
+
+        document.write("<h3>Genel Toplam: " + sepetToplami + " TL</h3>");
+        
+        if (indirimOrani > 0) {
+            document.write("<p style='color:green;'>%" + indirimOrani + " indirim uygulandı!</p>");
+            document.write("<h2>Ödenecek İndirimli Tutar: " + indirimliTutar + " TL</h2>");
+        } else {
+            document.write("<p>İndirim uygulanmadı.</p>");
+            document.write("<h2>Ödenecek Tutar: " + sepetToplami + " TL</h2>");
+        }
+
+    </script>
+
+</body>
+</html>

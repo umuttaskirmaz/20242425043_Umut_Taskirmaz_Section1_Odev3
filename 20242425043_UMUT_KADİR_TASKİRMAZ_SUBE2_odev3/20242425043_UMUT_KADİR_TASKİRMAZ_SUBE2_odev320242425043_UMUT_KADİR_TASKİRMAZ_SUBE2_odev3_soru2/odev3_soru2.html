@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinephilia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0b0d14;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header yapısı güncellendi: Sadece logo var ve ortalandı */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 4%;
+            background-color: #0b0d14;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: #4df8ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 5px #4df8ff,
+                0 0 10px #4df8ff,
+                0 0 20px #00a2ff;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 20px 4% 50px 4%;
+        }
+
+        .category-row {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        .category-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background-color: #4df8ff;
+            margin-right: 10px;
+            border-radius: 2px;
+            box-shadow: 0 0 8px #4df8ff;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            padding-top: 5px;
+            scroll-behavior: smooth;
+        }
+
+        .cards-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .cards-container::-webkit-scrollbar-track {
+            background: #111;
+            border-radius: 4px;
+        }
+
+        .cards-container::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        @keyframes neonBorderFlicker {
+            0%, 100% {
+                box-shadow: 0 0 5px #4df8ff, 0 0 10px #4df8ff;
+            }
+            50% {
+                box-shadow: 0 0 8px #4df8ff, 0 0 15px #4df8ff, 0 0 20px #00a2ff;
+            }
+        }
+
+        .card {
+            flex: 0 0 auto;
+            width: 180px;
+            aspect-ratio: 2 / 3;
+            background-color: #1a1c23;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border: 2px solid #4df8ff;
+            animation: neonBorderFlicker 1.5s infinite;
+            z-index: 2;
+        }
+
+        .card-alt-text {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: #aaa;
+            z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .card {
+                width: 140px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 110px;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CINEPHILIA</div>
+    </header>
+
+    <main id="app-content"></main>
+
+    <script>
+        // Sinema afişlerine uygun dinamik görseller eklendi
+        const movieData = [
+            {
+                categoryName: "Bilim Kurgu ve Aksiyon",
+                showTitle: false,
+                movies: [
+                    { title: "Cennetin Krallığı", image: "https://image.pollinations.ai/prompt/medieval%20epic%20movie%20poster%20dark%20cinematic?width=300&height=450&nologo=true" },
+                    { title: "Defiance", image: "https://image.pollinations.ai/prompt/sci-fi%20thriller%20movie%20poster%20neon?width=300&height=450&nologo=true" },
+                    { title: "Agents of S.H.I.E.L.D.", image: "https://image.pollinations.ai/prompt/superhero%20action%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "Z Nation", image: "https://image.pollinations.ai/prompt/zombie%20apocalypse%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "Amazing Race", image: "https://image.pollinations.ai/prompt/adventure%20race%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "The 100", image: "https://image.pollinations.ai/prompt/post%20apocalyptic%20scifi%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "Person of Interest", image: "https://image.pollinations.ai/prompt/spy%20thriller%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "Rush", image: "https://image.pollinations.ai/prompt/racing%20cars%20movie%20poster%20action?width=300&height=450&nologo=true" }
+                ]
+            },
+            {
+                categoryName: "Animasyon",
+                showTitle: true,
+                movies: [
+                    { title: "Ratatouille", image: "https://image.pollinations.ai/prompt/3d%20animated%20movie%20poster%20rat%20chef?width=300&height=450&nologo=true" },
+                    { title: "Spirited Away", image: "https://image.pollinations.ai/prompt/anime%20fantasy%20movie%20poster%20spirited?width=300&height=450&nologo=true" },
+                    { title: "Spider-Man", image: "https://image.pollinations.ai/prompt/3d%20animated%20superhero%20spider%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "The Lion King", image: "https://image.pollinations.ai/prompt/3d%20animated%20movie%20poster%20lion%20king?width=300&height=450&nologo=true" },
+                    { title: "The Iron Giant", image: "https://image.pollinations.ai/prompt/retro%20animated%20giant%20robot%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "The Incredibles", image: "https://image.pollinations.ai/prompt/3d%20animated%20superhero%20family%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "Toy Story 3", image: "https://image.pollinations.ai/prompt/3d%20animated%20toys%20movie%20poster?width=300&height=450&nologo=true" },
+                    { title: "Toy Story", image: "https://image.pollinations.ai/prompt/3d%20animated%20space%20ranger%20movie%20poster?width=300&height=450&nologo=true" }
+                ]
+            }
+        ];
+
+        const mainContainer = document.getElementById('app-content');
+
+        // İç içe for döngüsü ve DOM manipülasyonu
+        for (let i = 0; i < movieData.length; i++) {
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'category-row';
+
+            if (movieData[i].showTitle) {
+                const titleH2 = document.createElement('h2');
+                titleH2.className = 'category-title';
+                titleH2.textContent = movieData[i].categoryName;
+                rowDiv.appendChild(titleH2);
+            }
+
+            const cardsContainerDiv = document.createElement('div');
+            cardsContainerDiv.className = 'cards-container';
+
+            const currentMovies = movieData[i].movies;
+
+            for (let j = 0; j < currentMovies.length; j++) {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'card';
+                cardDiv.style.backgroundImage = `url('${currentMovies[j].image}')`;
+                cardDiv.title = currentMovies[j].title; // Hover olunca filmin adını gösterir
+
+                // İlk baştaki o boş/yazılı kart efekti için (Cennetin Krallığı vs.)
+                if (i === 0 && j === 0) {
+                    cardDiv.style.backgroundImage = 'none';
+                    const altText = document.createElement('span');
+                    altText.className = 'card-alt-text';
+                    altText.innerHTML = '🖼️ ' + currentMovies[j].title;
+                    cardDiv.appendChild(altText);
+                }
+
+                cardsContainerDiv.appendChild(cardDiv);
+            }
+
+            rowDiv.appendChild(cardsContainerDiv);
+            mainContainer.appendChild(rowDiv);
+        }
+    </script>
+</body>
+</html>
